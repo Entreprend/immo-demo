@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clé & Pierre — Agence immobilière Paris</title>
+<meta name="description" content="Clé & Pierre, agence immobilière indépendante à Paris. Trouver le bon bien, au bon moment." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a href="#top" class="logo">Clé &amp; Pierre</a>
+    <nav class="nav-links">
+      <a href="#biens">Biens</a>
+      <a href="#estimation">Estimation</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-dark nav-cta">Nous contacter</a>
+    <button class="nav-burger" id="navBurger" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>L'agence qui connaît Paris.</h1>
+    <p class="hero-sub">12 ans d'expérience, 400 transactions,<br class="br-desktop" />
+    un accompagnement personnalisé de la recherche à la signature.</p>
+
+    <form class="hero-search" id="searchBar">
+      <select id="searchType" data-role="type" aria-label="Type de bien">
+        <option value="Tous">Type de bien</option>
+        <option value="Appartement">Appartement</option>
+        <option value="Maison">Maison</option>
+      </select>
+      <select id="searchBudget" data-role="budget" aria-label="Budget max">
+        <option value="0">Budget max</option>
+        <option value="200000">200 000 €</option>
+        <option value="300000">300 000 €</option>
+        <option value="400000">400 000 €</option>
+        <option value="500000">500 000 €</option>
+        <option value="600000">600 000 € et plus</option>
+      </select>
+      <select id="searchArr" data-role="arr" aria-label="Arrondissement">
+        <option value="Tous">Arrondissement</option>
+      </select>
+      <button type="submit">Rechercher</button>
+    </form>
+  </div>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <p class="hero-stats"><span class="stat-ans">0</span> ans d'expérience · <span class="stat-transactions">0</span> transactions · <span class="stat-satisfaction">0</span> clients satisfaits</p>
+</section>
+
+<section class="catalogue" id="biens">
+  <div class="section-inner">
+    <h2>Nos biens disponibles</h2>
+    <p class="catalogue-count" id="catalogueCount"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="estimation" id="estimation">
+  <div class="section-inner estimation-inner">
+    <h2>Vous vendez ? Estimez votre bien.</h2>
+    <form class="estimation-form" id="estimationForm">
+      <div class="form-row">
+        <label for="estType">Type de bien</label>
+        <select id="estType" required>
+          <option value="">Sélectionner</option>
+          <option value="Appartement">Appartement</option>
+          <option value="Maison">Maison</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="estArr">Arrondissement</label>
+        <select id="estArr" required></select>
+      </div>
+      <div class="form-row">
+        <label for="estSurface">Surface en m²</label>
+        <input type="number" id="estSurface" min="1" placeholder="Ex. 65" required />
+      </div>
+      <button type="submit" class="btn btn-dark">Demander une estimation gratuite</button>
+    </form>
+    <p class="estimation-confirm" id="estimationConfirm" hidden>Merci. Un de nos agents vous contacte sous 24h.</p>
+  </div>
+</section>
+
+<section class="apropos" id="apropos">
+  <div class="section-inner apropos-inner">
+    <div class="apropos-text">
+      <h2>Clé &amp; Pierre depuis 2012</h2>
+      <p>Fondée par deux anciens agents de grands réseaux, Clé &amp; Pierre est une agence indépendante spécialisée dans les arrondissements centraux de Paris. Pas de volume, pas de course aux mandats : on choisit nos biens, on connaît nos clients.</p>
+    </div>
+    <div class="apropos-photo">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80&auto=format&fit=crop" alt="Bureau de l'agence Clé & Pierre" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="section-inner footer-inner">
+    <div class="footer-col">
+      <p class="footer-logo">Clé &amp; Pierre</p>
+      <p class="footer-sub">Agence immobilière · Paris</p>
+    </div>
+    <div class="footer-col">
+      <h3>Liens</h3>
+      <a href="#biens">Biens</a>
+      <a href="#estimation">Estimation</a>
+      <a href="#apropos">À propos</a>
+    </div>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <a href="mailto:contact@clepierre.fr">contact@clepierre.fr</a>
+      <a href="tel:+33147203310">+33 1 47 20 33 10</a>
+      <p>14 Avenue de l'Opéra, 75001 Paris</p>
+    </div>
+  </div>
+  <div class="section-inner footer-bottom">
+    <p>© 2025 Clé &amp; Pierre · Paris · Site démo</p>
+    <p class="footer-demo">Site démo — données fictives</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="lightbox">
+  <button id="lightbox-close" aria-label="Fermer">&times;</button>
+  <img src="" alt="" />
+</div>
+
+<button class="chat-fab" id="chatFab">Parler à un conseiller</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-text">
+      <span class="chat-header-name">Assistant Clé &amp; Pierre</span>
+      <span class="chat-header-sub">Répond instantanément · Disponible 24h/24</span>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="Fermer">&times;</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg chat-msg-bot">Bonjour ! Je suis l'assistant de Clé &amp; Pierre. Je suis là pour vous aider à trouver le bien qui correspond vraiment à votre projet. Pour commencer — vous cherchez à habiter ou à investir ?</div>
+    <div class="chat-suggestions" id="chatSuggestions">
+      <button type="button" class="chat-suggestion">Je cherche à acheter</button>
+      <button type="button" class="chat-suggestion">Je veux investir</button>
+      <button type="button" class="chat-suggestion">Estimer mon bien</button>
+      <button type="button" class="chat-suggestion">Parler à un agent</button>
+    </div>
+  </div>
+  <p class="chat-disclosure">Assistant automatisé — réponses générées par IA.</p>
+  <form class="chat-input-row" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Ex. un 3 pièces sous 600 000 €" autocomplete="off" />
+    <button type="submit" class="btn btn-dark">Envoyer</button>
+  </form>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
