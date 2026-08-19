@@ -198,76 +198,6 @@ select:focus, input:focus { outline: 2px solid var(--charbon); outline-offset: 1
   letter-spacing: 0.01em;
 }
 
-/* ---------- TICKER ---------- */
-.ticker-wrap {
-  width: 100%;
-  overflow: hidden;
-  background: rgba(255,255,255,0.95);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 0;
-  margin-top: 32px;
-}
-
-.ticker-track {
-  display: flex;
-  gap: 0;
-  animation: ticker-scroll 40s linear infinite;
-  width: max-content;
-}
-
-.ticker-track:hover { animation-play-state: paused; }
-
-@keyframes ticker-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.ticker-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 32px;
-  border-right: 1px solid var(--border);
-  cursor: pointer;
-  min-width: 280px;
-  transition: background 0.2s;
-}
-
-.ticker-item:hover { background: var(--fond); }
-
-.ticker-item img {
-  width: 52px;
-  height: 40px;
-  object-fit: cover;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-
-.ticker-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.ticker-titre {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--charbon);
-  white-space: nowrap;
-}
-
-.ticker-arr {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.ticker-prix {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--charbon);
-}
-
 /* ---------- CATALOGUE ---------- */
 .catalogue { padding: 80px 0; }
 
@@ -382,6 +312,119 @@ select:focus, input:focus { outline: 2px solid var(--charbon); outline-offset: 1
   text-align: center;
   color: var(--muted);
   padding: 40px 0;
+}
+
+/* ---------- TEMOIGNAGES ---------- */
+.temoignages-section {
+  padding: 80px 0;
+  background: var(--blanc);
+  overflow: hidden;
+}
+
+.temoignages-header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding: 0 48px;
+}
+
+.temoignages-header h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  color: var(--charbon);
+  margin-bottom: 12px;
+}
+
+.temoignages-header p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.temoignages-track-wrap {
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.temoignages-track-wrap:active { cursor: grabbing; }
+
+.temoignages-track {
+  display: flex;
+  gap: 24px;
+  padding: 16px 48px;
+  animation: temo-scroll 35s linear infinite;
+  width: max-content;
+}
+
+.temoignages-track:hover { animation-play-state: paused; }
+
+@keyframes temo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.temoignage-card {
+  background: var(--fond);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 28px;
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: box-shadow 0.2s;
+}
+
+.temoignage-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  animation-play-state: paused;
+}
+
+.temoignage-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.temoignage-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--charbon);
+  color: var(--blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-display);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.temoignage-prenom {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--charbon);
+  margin: 0;
+}
+
+.temoignage-ville {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.temoignage-etoiles {
+  margin-left: auto;
+  color: #C8A84B;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.temoignage-texte {
+  font-size: 13px;
+  color: var(--anthracite);
+  line-height: 1.7;
+  font-style: italic;
+  margin: 0;
 }
 
 /* ---------- ESTIMATION ---------- */
@@ -764,7 +807,6 @@ select:focus, input:focus { outline: 2px solid var(--charbon); outline-offset: 1
   .nav-cta { display: none; }
   .grid { grid-template-columns: 1fr; }
   .hero { padding: 40px 20px 0; min-height: auto; }
-  .ticker-item { min-width: 220px; padding: 12px 20px; }
   .footer-inner { grid-template-columns: 1fr; }
   .chat-panel { right: 12px; bottom: 12px; width: calc(100vw - 24px); }
   .chat-fab { right: 12px; bottom: 12px; }

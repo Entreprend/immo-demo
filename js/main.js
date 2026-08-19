@@ -256,33 +256,90 @@ grid.addEventListener("click", (e) => {
   if (property) openModal(property);
 });
 
-// ---------- TICKER ----------
-const ticker = document.getElementById("ticker");
+// ---------- TÉMOIGNAGES ----------
+const temoignages = [
+  {
+    prenom: "Sophie",
+    initiale: "S",
+    ville: "Paris 11e",
+    note: 5,
+    texte: "On cherchait depuis 8 mois sans succès. En trois semaines avec Clé & Pierre on avait signé. Ils connaissent vraiment le marché, pas de bien inadapté, pas de temps perdu."
+  },
+  {
+    prenom: "Marc",
+    initiale: "M",
+    ville: "Paris 6e",
+    note: 5,
+    texte: "J'avais un budget serré et des critères précis. Ils ont trouvé exactement ce que je cherchais dans le 12e. Le suivi jusqu'à la signature était impeccable."
+  },
+  {
+    prenom: "Camille",
+    initiale: "C",
+    ville: "Paris 16e",
+    note: 5,
+    texte: "Agence sérieuse et disponible. On sentait qu'on n'était pas un dossier parmi d'autres. Notre agent a négocié 15 000€ en notre faveur."
+  },
+  {
+    prenom: "Thomas",
+    initiale: "T",
+    ville: "Paris 4e",
+    note: 4,
+    texte: "Très bon accompagnement pour mon premier achat. Beaucoup de pédagogie sur les étapes, les délais, le financement. Je recommande sans hésiter."
+  },
+  {
+    prenom: "Leïla",
+    initiale: "L",
+    ville: "Paris 18e",
+    note: 5,
+    texte: "J'ai vendu mon appartement en 12 jours au prix demandé. L'estimation était juste, la mise en valeur du bien excellente. Vraiment professionnels."
+  }
+];
 
-function tickerItemHTML(p) {
+function temoignageCardHTML(t) {
   return `
-    <div class="ticker-item" data-id="${p.id}">
-      <img src="${p.photo}" alt="${p.titre}" loading="lazy" />
-      <div class="ticker-info">
-        <span class="ticker-titre">${p.titre}</span>
-        <span class="ticker-arr">${p.arr}</span>
-        <span class="ticker-prix">${formatPrix(p.prix)}</span>
+    <div class="temoignage-card">
+      <div class="temoignage-top">
+        <div class="temoignage-avatar">${t.initiale}</div>
+        <div>
+          <p class="temoignage-prenom">${t.prenom}</p>
+          <p class="temoignage-ville">${t.ville}</p>
+        </div>
+        <div class="temoignage-etoiles">${"★".repeat(t.note)}${"☆".repeat(5 - t.note)}</div>
       </div>
+      <p class="temoignage-texte">"${t.texte}"</p>
     </div>
   `;
 }
 
-function renderTicker() {
-  const items = PROPERTIES.map(tickerItemHTML).join("");
-  ticker.innerHTML = items + items;
+function renderTemoignages() {
+  const track = document.getElementById("temoignages-track");
+  const items = temoignages.map(temoignageCardHTML).join("");
+  track.innerHTML = items + items;
 }
 
-ticker.addEventListener("click", (e) => {
-  const item = e.target.closest("[data-id]");
-  if (!item) return;
-  const property = PROPERTIES.find((p) => p.id === Number(item.dataset.id));
-  if (property) openModal(property);
-});
+function setupTemoignagesDrag() {
+  const track = document.getElementById("temoignages-track");
+  const wrap = track.parentElement;
+  let isDown = false, startX, scrollLeft;
+
+  wrap.addEventListener("mousedown", (e) => {
+    isDown = true;
+    startX = e.pageX - wrap.offsetLeft;
+    scrollLeft = wrap.scrollLeft;
+    track.style.animationPlayState = "paused";
+  });
+  document.addEventListener("mouseup", () => {
+    isDown = false;
+    track.style.animationPlayState = "running";
+  });
+  wrap.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - wrap.offsetLeft;
+    const walk = (x - startX) * 2;
+    wrap.scrollLeft = scrollLeft - walk;
+  });
+}
 
 // ---------- COMPTEURS ANIMÉS ----------
 function animateCounter(el, target, suffix, duration = 1500) {
@@ -506,4 +563,5 @@ chatSuggestions?.addEventListener("click", (e) => {
 
 // ---------- INIT ----------
 fillArrondissementSelects();
-renderTicker();
+renderTemoignages();
+setupTemoignagesDrag();
