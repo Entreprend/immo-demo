@@ -400,13 +400,44 @@ function bindSearchForm(formEl) {
 
 bindSearchForm(document.getElementById("searchBar"));
 
-// ---------- PARALLAX HERO ----------
-const heroEl = document.querySelector(".hero");
+// ---------- HERO SLIDER ----------
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+let currentSlide = 0;
+let sliderInterval;
 
-window.addEventListener("scroll", () => {
-  const offset = window.scrollY * 0.4;
-  heroEl.style.backgroundPositionY = `${offset}px`;
-});
+function goToSlide(index) {
+  slides[currentSlide].classList.remove("active");
+  dots[currentSlide].classList.remove("active");
+  currentSlide = index;
+  slides[currentSlide].classList.add("active");
+  dots[currentSlide].classList.add("active");
+}
+
+function nextSlide() {
+  const next = (currentSlide + 1) % slides.length;
+  goToSlide(next);
+}
+
+if (slides.length && dots.length) {
+  sliderInterval = setInterval(nextSlide, 5000);
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      clearInterval(sliderInterval);
+      goToSlide(index);
+      sliderInterval = setInterval(nextSlide, 5000);
+    });
+  });
+
+  const heroEl = document.querySelector(".hero");
+  heroEl.addEventListener("mouseenter", () => {
+    clearInterval(sliderInterval);
+  });
+  heroEl.addEventListener("mouseleave", () => {
+    sliderInterval = setInterval(nextSlide, 5000);
+  });
+}
 
 // ---------- MODALE ----------
 const modalOverlay = document.getElementById("modalOverlay");
