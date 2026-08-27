@@ -259,39 +259,29 @@ grid.addEventListener("click", (e) => {
 // ---------- TÉMOIGNAGES ----------
 const temoignages = [
   {
-    prenom: "Sophie",
-    initiale: "S",
-    ville: "Paris 11e",
-    note: 5,
-    texte: "On cherchait depuis 8 mois sans succès. En trois semaines avec Clé & Pierre on avait signé. Ils connaissent vraiment le marché, pas de bien inadapté, pas de temps perdu."
+    initiale: "S", prenom: "Sophie M.",
+    ville: "Paris 6e", note: 5,
+    texte: "On cherchait depuis 8 mois. En 3 semaines avec Clé & Pierre on avait signé. Ils connaissent vraiment le marché."
   },
   {
-    prenom: "Marc",
-    initiale: "M",
-    ville: "Paris 6e",
-    note: 5,
-    texte: "J'avais un budget serré et des critères précis. Ils ont trouvé exactement ce que je cherchais dans le 12e. Le suivi jusqu'à la signature était impeccable."
+    initiale: "M", prenom: "Marc D.",
+    ville: "Paris 12e", note: 5,
+    texte: "Budget serré, critères précis. Ils ont trouvé exactement ce que je cherchais. Le suivi jusqu'à la signature était impeccable."
   },
   {
-    prenom: "Camille",
-    initiale: "C",
-    ville: "Paris 16e",
-    note: 5,
-    texte: "Agence sérieuse et disponible. On sentait qu'on n'était pas un dossier parmi d'autres. Notre agent a négocié 15 000€ en notre faveur."
+    initiale: "C", prenom: "Camille R.",
+    ville: "Paris 16e", note: 5,
+    texte: "Agence sérieuse et disponible. Notre agent a négocié 15 000€ en notre faveur. Je recommande sans hésiter."
   },
   {
-    prenom: "Thomas",
-    initiale: "T",
-    ville: "Paris 4e",
-    note: 4,
-    texte: "Très bon accompagnement pour mon premier achat. Beaucoup de pédagogie sur les étapes, les délais, le financement. Je recommande sans hésiter."
+    initiale: "T", prenom: "Thomas B.",
+    ville: "Paris 4e", note: 4,
+    texte: "Très bon accompagnement pour mon premier achat. Beaucoup de pédagogie sur les étapes et le financement."
   },
   {
-    prenom: "Leïla",
-    initiale: "L",
-    ville: "Paris 18e",
-    note: 5,
-    texte: "J'ai vendu mon appartement en 12 jours au prix demandé. L'estimation était juste, la mise en valeur du bien excellente. Vraiment professionnels."
+    initiale: "L", prenom: "Leïla K.",
+    ville: "Paris 18e", note: 5,
+    texte: "J'ai vendu mon appartement en 12 jours au prix demandé. L'estimation était juste, la mise en valeur excellente."
   }
 ];
 
@@ -502,11 +492,74 @@ lightbox.addEventListener("click", (e) => {
 });
 
 // ---------- ESTIMATION ----------
-document.getElementById("estimationForm").addEventListener("submit", (e) => {
+const estimationForm = document.getElementById("estimationForm");
+const estimationConfirm = document.getElementById("estimationConfirm");
+
+estimationForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  document.getElementById("estimationConfirm").hidden = false;
-  e.target.reset();
+
+  const submitBtn = estimationForm.querySelector('button[type="submit"]');
+  const originalLabel = submitBtn.textContent;
+  const payload = {
+    type: document.getElementById("estType").value,
+    arrondissement: document.getElementById("estArr").value,
+    surface: Number(document.getElementById("estSurface").value)
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Envoi…";
+
+  try {
+    const res = await fetch("/api/estimation", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("Request failed " + res.status);
+
+    estimationForm.reset();
+    estimationConfirm.textContent = "Merci. Un de nos agents vous contacte sous 24h avec une estimation précise.";
+    estimationConfirm.hidden = false;
+  } catch (err) {
+    estimationConfirm.textContent = "Une erreur est survenue. Réessayez ou écrivez-nous à contact@clepierre.fr.";
+    estimationConfirm.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalLabel;
+  }
 });
+
+// ---------- FAQ ACCORDION ----------
+document.querySelectorAll(".faq-question").forEach((q) => {
+  q.addEventListener("click", () => {
+    const item = q.parentElement;
+    const answer = item.querySelector(".faq-answer");
+    const isOpen = item.classList.toggle("open");
+    q.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    answer.style.maxHeight = isOpen ? answer.scrollHeight + "px" : null;
+  });
+});
+
+// ---------- ANIMATIONS AU DÉFILEMENT ----------
+function setupScrollReveal() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+  document.querySelectorAll(
+    ".bien-card, .apropos-inner, .estimation-form, .section-title, .temoignage-card, .faq-item, .temoignages-header"
+  ).forEach((el) => {
+    el.classList.add("animate-hidden");
+    revealObserver.observe(el);
+  });
+}
 
 // ---------- NAV MOBILE ----------
 document.getElementById("navBurger").addEventListener("click", () => {
@@ -596,3 +649,4 @@ chatSuggestions?.addEventListener("click", (e) => {
 fillArrondissementSelects();
 renderTemoignages();
 setupTemoignagesDrag();
+setupScrollReveal();

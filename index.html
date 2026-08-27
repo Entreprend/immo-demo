@@ -3,8 +3,29 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Clé & Pierre — Agence immobilière Paris</title>
-<meta name="description" content="Clé & Pierre, agence immobilière indépendante à Paris. Trouver le bon bien, au bon moment." />
+<title>Clé &amp; Pierre — Agence Immobilière Paris | Appartements &amp; Maisons</title>
+<meta name="description" content="Agence immobilière indépendante spécialisée dans les arrondissements centraux de Paris. 12 ans d'expérience, 400 transactions. Trouvez votre bien idéal." />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Clé &amp; Pierre — Agence Immobilière Paris" />
+<meta property="og:description" content="Agence immobilière indépendante. 12 ans d'expérience, 400 transactions à Paris." />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://immo-demo.vercel.app/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": "Clé & Pierre",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "14 Avenue de l'Opéra",
+    "addressLocality": "Paris",
+    "postalCode": "75001",
+    "addressCountry": "FR"
+  },
+  "telephone": "+33147203310",
+  "url": "https://immo-demo.vercel.app"
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
@@ -68,30 +89,58 @@
     </form>
   </div>
 
-  <p class="hero-stats"><span class="stat-ans">0</span> ans d'expérience · <span class="stat-transactions">0</span> transactions · <span class="stat-satisfaction">0</span> clients satisfaits</p>
+  <p class="hero-stats"><span class="stat-ans">0</span> ans d'expérience · <span class="stat-transactions">0</span> transactions · <span class="stat-satisfaction">0</span> clients satisfaits · <a href="tel:+33147203310" class="hero-stats-tel">+33 1 47 20 33 10</a></p>
 </section>
 
 <section class="catalogue" id="biens">
   <div class="section-inner">
-    <h2>Nos biens disponibles</h2>
+    <h2 class="section-title">Nos biens disponibles</h2>
     <p class="catalogue-count" id="catalogueCount"></p>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<section class="temoignages-section">
+<section class="temoignages-section" id="temoignages">
   <div class="temoignages-header">
-    <h2>Ce que disent nos clients</h2>
-    <p>400 transactions. Des familles, des investisseurs, des primo-accédants — tous ont un avis.</p>
+    <h2>Ils nous ont fait confiance</h2>
+    <p>★★★★★ 4.9 · 400 transactions réalisées</p>
   </div>
   <div class="temoignages-track-wrap">
     <div class="temoignages-track" id="temoignages-track"></div>
   </div>
 </section>
 
+<section class="faq-section" id="faq">
+  <div class="section-inner faq-inner">
+    <h2 class="section-title">Questions fréquentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">Comment estimer mon bien ?</button>
+        <div class="faq-answer"><p>Remplissez notre formulaire d'estimation gratuite. Un de nos agents vous contacte sous 24h avec une estimation précise basée sur le marché actuel.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">Quels sont vos honoraires ?</button>
+        <div class="faq-answer"><p>Nos honoraires sont conformes à la loi Alur. Ils varient selon le type de transaction. Contactez-nous pour un devis personnalisé.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">Combien de temps pour vendre un bien ?</button>
+        <div class="faq-answer"><p>En moyenne 45 jours pour nos mandats exclusifs dans les arrondissements centraux. Nous travaillons avec un réseau d'acheteurs qualifiés.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">Travaillez-vous uniquement à Paris ?</button>
+        <div class="faq-answer"><p>Nous sommes spécialisés dans les arrondissements centraux de Paris (1er au 11e principalement). Contactez-nous pour les autres secteurs.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">Proposez-vous des visites virtuelles ?</button>
+        <div class="faq-answer"><p>Oui, nous proposons des visites virtuelles 3D pour tous nos mandats exclusifs. Contactez-nous pour en savoir plus.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="estimation" id="estimation">
   <div class="section-inner estimation-inner">
-    <h2>Vous vendez ? Estimez votre bien.</h2>
+    <h2 class="section-title">Vous vendez ? Estimez votre bien.</h2>
     <form class="estimation-form" id="estimationForm">
       <div class="form-row">
         <label for="estType">Type de bien</label>
@@ -128,27 +177,27 @@
 </section>
 
 <footer class="footer" id="contact">
-  <div class="section-inner footer-inner">
-    <div class="footer-col">
-      <p class="footer-logo">Clé &amp; Pierre</p>
-      <p class="footer-sub">Agence immobilière · Paris</p>
-    </div>
-    <div class="footer-col">
-      <h3>Liens</h3>
-      <a href="#biens">Biens</a>
-      <a href="#estimation">Estimation</a>
-      <a href="#apropos">À propos</a>
-    </div>
-    <div class="footer-col">
-      <h3>Contact</h3>
-      <a href="mailto:contact@clepierre.fr">contact@clepierre.fr</a>
-      <a href="tel:+33147203310">+33 1 47 20 33 10</a>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">Clé &amp; Pierre</span>
       <p>14 Avenue de l'Opéra, 75001 Paris</p>
+      <a href="tel:+33147203310">+33 1 47 20 33 10</a>
+      <a href="mailto:contact@clepierre.fr">contact@clepierre.fr</a>
+    </div>
+    <div class="footer-links">
+      <a href="#biens">Nos biens</a>
+      <a href="#estimation">Estimer mon bien</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-horaires">
+      <p>Lun–Ven : 9h–19h</p>
+      <p>Samedi : 10h–17h</p>
+      <p>Dimanche : Fermé</p>
     </div>
   </div>
-  <div class="section-inner footer-bottom">
-    <p>© 2025 Clé &amp; Pierre · Paris · Site démo</p>
-    <p class="footer-demo">Site démo — données fictives</p>
+  <div class="footer-bottom">
+    <p>© 2025 Clé &amp; Pierre · Paris · Site démo — données fictives</p>
   </div>
 </footer>
 
